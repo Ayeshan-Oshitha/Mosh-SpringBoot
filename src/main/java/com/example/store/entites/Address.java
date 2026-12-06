@@ -1,11 +1,14 @@
 package com.example.store.entites;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 @Entity
 @Table(name="addresses")
 public class Address {
@@ -27,6 +30,8 @@ public class Address {
     @Column(name="state")
     private String state;
 
-    @Column(name="user_id")
-    private Long user_id;
+    @ManyToOne
+    @JoinColumn(name="user_id")
+    @ToString.Exclude
+    private User user;
 }
