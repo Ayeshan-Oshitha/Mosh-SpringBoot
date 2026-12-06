@@ -1,6 +1,7 @@
 package com.example.store;
 
 import com.example.store.entites.Address;
+import com.example.store.entites.Profile;
 import com.example.store.entites.Tag;
 import com.example.store.entites.User;
 import org.springframework.boot.SpringApplication;
@@ -20,7 +21,13 @@ public class StoreApplication {
 				.email("john@email.com")
 				.build();
 
-		user.addTag("tag1");
+		var profile = Profile.builder()
+				.bio("user bio")
+				.build();
+
+		user.setProfile(profile);
+		profile.setUser(user);
+
 		System.out.println(user);
 	}
 
