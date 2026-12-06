@@ -1,6 +1,7 @@
 package com.example.store;
 
 import com.example.store.entites.Address;
+import com.example.store.entites.Tag;
 import com.example.store.entites.User;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -19,14 +20,7 @@ public class StoreApplication {
 				.email("john@email.com")
 				.build();
 
-		var address = Address.builder()
-				.street("street")
-				.city("city")
-				.state("state")
-				.zip("zip")
-				.build();
-
-		user.addAddress(address);
+		user.addTag("tag1");
 		System.out.println(user);
 	}
 
